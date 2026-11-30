@@ -1,0 +1,18 @@
+# Stage 1 - dataset understanding. Most are preinstalled on Google Colab.
+numpy>=2.0            # np.bitwise_count is used for near-duplicate search
+pandas>=2.0
+Pillow>=10.0
+matplotlib>=3.9       # boxplot(tick_labels=...)
+scipy>=1.10
+PyYAML>=6.0
+tqdm>=4.60
+ImageHash>=4.3        # perceptual hashing for near-duplicate detection
+pytest>=7.0
+
+# Added in later stages (kept commented until needed):
+# torch, torchvision      - Stage 4+ (preinstalled on Colab)
+# opencv-python-headless  - Stage 2 preprocessing
+# albumentations          - Stage 2/6 augmentation
+# rapidfuzz               - Stage 4+ CER/WER
+# scikit-learn            - Stage 3 splits, Stage 7 confusion matrix
+# pytesseract             - Tesseract baseline (+ apt package tesseract-ocr)

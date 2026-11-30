@@ -1,0 +1,48 @@
+# Dataset configuration for the Bengali CAPTCHA security-evaluation project.
+# All relative paths are resolved against the project root.
+# Override the roots without editing this file by setting environment variables:
+#   BCAPTCHA_DATA_ROOT   -> where the raw dataset is stored (e.g. /content/data on Colab)
+#   BCAPTCHA_OUTPUT_ROOT -> where results are written (e.g. a Google Drive folder)
+
+source:
+  repo_url: https://github.com/neyamul-sbr/ArtifactsBengaliCAPTCHA.git
+  # Pinned commit so every run uses exactly the same data (verified 2026-11-30).
+  # Set to null to track the latest commit on the default branch instead.
+  commit: d69a0ddd4d0f2cf5d8297db4d141bc1b5fd76f43
+  # Only these folders are checked out. The RAR archives (~98 MB duplicate of
+  # Attack/Dataset) and the Tesseract models are deliberately excluded.
+  sparse_paths:
+    - Attack/Dataset/
+    - captchaWeb/
+  local_dirname: ArtifactsBengaliCAPTCHA
+
+paths:
+  data_root: data/raw
+  output_root: outputs
+
+dataset:
+  images_subdir: Attack/Dataset
+  variations: [variation_1, variation_2, variation_3, variation_4, variation_5, variation_6]
+  image_extensions: [.png, .jpg, .jpeg]
+  # Expected counts at the pinned commit; used only to warn if the source changed.
+  expected_counts:
+    variation_1: 998
+    variation_2: 998
+    variation_3: 994
+    variation_4: 996
+    variation_5: 997
+    variation_6: 997
+  # The 28-character alphabet hard-coded in the original generator (captchaWeb/main/views.py).
+  charset: "অআইএওকখগঘচছজঝপফভমলশসহ১২৪৫৬৭৯"
+  min_length: 3
+  max_length: 5
+
+inspection:
+  seed: 42
+  samples_per_variation: 8
+  # Perceptual hash (pHash) settings for near-duplicate detection.
+  phash_size: 8                  # 8 -> 64-bit hash
+  near_duplicate_max_distance: 6 # Hamming distance at or below which a pair is flagged
+  # Font used to render Bengali labels in plots (SIL OFL-licensed SolaimanLipi from the
+  # source repo). Path is relative to the downloaded repository folder.
+  plot_font: captchaWeb/sole.ttf
